@@ -83,7 +83,7 @@ def prompt(constraints, observation, selected, active_placement):
 
 
 if __name__ == "__main__":
-    # Test retrieval and prompt assembly with synthetic records.
+    # Construct in-memory test records for retrieval and prompt assembly only.
     g = descriptor([1, 0], [0, 1], [1.4, 0.2], np.zeros((2, 384)), 0.3, 8)
     assert len(g) == 416 and np.isclose(np.linalg.norm(g), 1)
     assert np.all(normalized(np.zeros(416)) == 0)

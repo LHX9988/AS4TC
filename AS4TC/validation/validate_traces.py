@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check synthetic trace records, summary statistics and the generator digest."""
+"""Check workload generator outputs, summary statistics and the generator digest."""
 import csv
 import gzip
 import hashlib

@@ -1,14 +1,14 @@
-# Synthetic MAS workload and fault records
+# MAS workload traces and fault schedules
 
-This suite generates synthetic task graphs, message schedules and fault events for a multi-agent system (MAS). The records describe workload inputs before model inference, cryptographic processing and ledger execution. The generator uses the distributions specified below, without fitting them to the performance metrics in the manuscript.
+The default run of `generator.py` produces 150 workload traces from three scenarios and 50 seeds per scenario. It samples task arrivals from a piecewise-constant Poisson process, assigns a workflow to each task and schedules message releases and faults. The suite retains a summary for every run and full event records for seed 1000 in each scenario. These records describe workload inputs before model inference, cryptographic processing and ledger execution. The generator uses the distributions specified below, without fitting them to the performance metrics in the manuscript.
 
 ## Contents and reproduction
 
 - `generator.py`: complete deterministic generator, using Python, NumPy and SciPy.
-- `outputs/raw_summary.csv`: one row per executed scenario/seed, 150 rows in the default run.
+- `outputs/raw_summary.csv` contains one row per scenario and seed, for a total of 150 runs.
 - `outputs/summary.json`: run-level means, sample standard deviations, and two-sided Student-t 95% confidence intervals across 50 seeds per scenario.
 - `outputs/manifest.json`: all parameters, seeds, software versions, source digest, executed record counts and timing.
-- `outputs/samples/*_seed1000/`: full warm-up and measurement-cohort records for one seed in each of the three scenarios. Other seeds are reproducible with the same code.
+- `outputs/samples/*_seed1000/` contains the warm-up and measurement records for seed 1000 in each scenario. Run the generator with another seed to export its event records.
 
 From the directory containing this README, run all 150 settings. This refreshes the included outputs. Use a working copy to preserve the bundled files.
 
@@ -17,21 +17,21 @@ python generator.py
 python ../validation/validate_traces.py
 ```
 
-The validator can also be run independently against the bundled outputs. It checks the full 150-row summary, 165 mean and interval pairs, the three seed-1000 sample directories, and the generator digest.
+The validator checks the 150 run summaries, 165 mean–interval pairs, the full records for seed 1000 in all three scenarios and the generator digest. It can run directly on the distributed files.
 
-Write a full sample for any one seed in a separate directory.
+To export the complete event records for a different seed, run the following command in this directory.
 
 ```bash
 python generator.py --start-seed 1007 --seeds 1 --sample-seed 1007 --out outputs_seed1007
 ```
 
-Changing the sample seed only controls which full records are saved, not the generated statistics. The executable environment used for the supplied outputs is recorded in the manifest. Required packages are listed in `requirements.txt`.
+The `--sample-seed` option selects the seed for which the generator saves detailed event records. With a fixed scenario and seed range, this option leaves the workload statistics unchanged. The manifest lists the software versions, and `requirements.txt` specifies the dependencies.
 
 ## Population, time, and arrivals
 
 The scenarios are `(1000 agents, 512 declared tokens/capsule, 10% compromised service agents)`, `(600, 4096, 10%)`, and `(600, 512, 25%)`. Each uses 120 validator identities, initially divided into six groups of 20; 12 validator identities are independently compromised. Six semantic communities are separate from ledger shards. No service-agent placement or cross-shard fraction is prescribed.
 
-Each run spans 660 nominal seconds. The first 60 seconds are warm-up. Reported task and message statistics use tasks released in `[60,660)` and all their descendant messages, including any nominal tail after 660 seconds. The sample files include warm-up tasks and messages as well, so a replay attack can reference a genuine earlier event. Validator fault counts use opportunities in `[60,660)`.
+Each run spans 660 nominal seconds. The first 60 seconds are warm-up. Reported task and message statistics use tasks released in `[60,660)` and all their descendant messages, including any nominal tail after 660 seconds. The retained traces include warm-up tasks and messages so that a replay attempt can refer to a preceding event. Validator fault counts use opportunities in `[60,660)`.
 
 Task arrivals follow a piecewise-constant Poisson process. The baseline rate is `0.01 * n` tasks/s. In each 60-second period the first 10 seconds use twice that rate, and the remaining 50 seconds use 0.8 times that rate; the time-averaged multiplier is one. Counts in each segment are Poisson and positions within the segment are uniform, then sorted. Expected measurement-window task counts are 6000/3600/3600. The expected exchange counts per task are 5.6, giving 56.0/33.6/33.6 nominal offered messages/s. These rates describe the offered workload before ledger execution.
 
@@ -63,18 +63,18 @@ Each validator has one voting opportunity per second. At each opportunity, a com
 
 The suite stores fault schedules separately from workload records. Reserve `adversary_ground_truth.json` for evaluation and exclude it from proposal inputs. The schedules record fault attempts and applicability. Measuring detection requires a separate system run.
 
-## Sample schemas
+## Event record schemas
 
-- `tasks.csv.gz`: synthetic-origin marker, task and seed identifiers, release time, measurement-cohort flag, DAG template, content label, base community, counts and operation-to-agent mapping.
-- `messages.csv.gz`: synthetic-origin marker, event/task identifiers, producer/consumer agents and operation indices, nominal release time, logical parent-event identifiers, declared token count and cohort flag.
+- `tasks.csv.gz` records the source of each task in `record_origin`, together with the task and seed identifiers, release time, measurement cohort, workflow template, content label, base community, counts and operation-to-agent mapping.
+- `messages.csv.gz` records the source of each message in `record_origin`, together with the event and task identifiers, source and destination agents, operation indices, nominal release time, parent identifiers, declared token budget and measurement cohort.
 - `interaction_edges.csv.gz`: window start, source/destination agents, offered message count and offered declared-token sum.
 - `service_fault_overlay.csv.gz`: triggering event, source, nominal time, attempt type, applicability, skip reason, replay/parent target and alteration specification.
 - `validator_fault_overlay.csv.gz`: identity, initial shard, nominal round/time, attack type and additional delay.
 
-Array-valued CSV cells use JSON. Gzip headers use a fixed zero timestamp for deterministic compressed samples.
+Array-valued CSV cells use JSON. Gzip headers use a fixed zero timestamp so that repeated exports produce identical compressed files in the same environment.
 
 ## Validation and statistical scope
 
-The generator asserts unique event IDs, same-task parents, parent destination matching child producer, and strictly increasing nominal time along each dependency. Every replay target precedes its trigger. One scenario/seed is regenerated independently and its entire summary compared exactly. The manifest records emitted sample row counts.
+The generator checks event ID uniqueness, parent–child consistency and event ordering. Each replay target must precede its trigger. The generator reruns the first scenario–seed pair and compares the two summaries. The manifest lists the number of rows in each exported CSV file.
 
 The 95% confidence intervals quantify uncertainty in mean workload metrics across seeds under the specified model. They do not measure how closely the workload matches a deployed MAS. Performance comparisons require separate runs of the system and baselines with task prompts, reference outputs, SLA deadlines, payloads and proofs.

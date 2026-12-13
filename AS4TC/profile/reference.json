@@ -147,7 +147,7 @@
   "limitations": [
     "Original system configuration snapshots, checkpoint hashes and backend revisions are unavailable in this release.",
     "This release omits baseline-specific training hyperparameters.",
-    "The synthetic workload configuration is recorded in trace_suite/outputs/manifest.json."
+    "The workload generator parameters and run seeds are recorded in trace_suite/outputs/manifest.json."
   ],
   "reported_sweeps": {
     "Total validator population N": [
