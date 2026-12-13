@@ -1,5 +1,5 @@
 {
-  "origin": "independent audit of synthetic artifacts",
+  "origin": "validation/validate_traces.py",
   "samples": [
     {
       "directory": "adversarial_seed1000",

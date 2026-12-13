@@ -274,22 +274,22 @@
     "samples/long_seed1000/tasks.csv.gz": 3992,
     "samples/long_seed1000/validator_fault_overlay.csv.gz": 1568
   },
-  "statistics": "Run-level mean and two-sided Student-t 95% CI across seeds. No CI for model discrepancy.",
-  "validation": "Every message has valid same-task parents; parent nominal times strictly precede children; replay targets predate attempts; one seed regenerated exactly.",
-  "generator_sha256": "5e85e05f2d2832478fe28b198c7f2db09224b04193b9db241f1c5b5784e25aac",
+  "statistics": "Two-sided 95% Student's t intervals quantify uncertainty in mean metrics across seeds under the specified workload model.",
+  "validation": "The generator checks parent links, event times and replay targets, then repeats the first run and compares its summary.",
+  "generator_sha256": "6849d592e4590e7b9fefd1d694347d65e6ce506faa1f0203fbf1023aceea2ce2",
   "environment": {
     "python": "3.12.16",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
   },
-  "execution_wall_seconds": 98.94696026099973,
+  "execution_wall_seconds": 226.66802461899988,
   "exclusions": [
-    "No LLM execution or tokenization",
-    "No cryptographic proof, signing, or verification",
-    "No BFT or queue simulation",
-    "No SLA, detection, throughput, availability, or hardware benchmark",
-    "No reconstruction of original real MAS logs",
-    "No calibration to existing manuscript performance outcomes"
+    "LLM inference and tokenization",
+    "Cryptographic proof generation, signing and verification",
+    "BFT execution and queue simulation",
+    "SLA, detection, throughput, availability and hardware benchmarking",
+    "Reconstruction of real MAS logs",
+    "Calibration against performance metrics reported in the manuscript"
   ]
 }

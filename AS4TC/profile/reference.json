@@ -1,5 +1,5 @@
 {
-  "scope": "Reference settings transcribed from the manuscript. Experiment-specific values override these settings. This file is not an original run manifest.",
+  "scope": "Reference settings from the manuscript. Experiment-specific settings take precedence. Original run manifests are excluded.",
   "seeds": {
     "construction_inclusive": [
       0,
@@ -145,9 +145,9 @@
     "certificate_threshold": "floor((m+f)/2)+1"
   },
   "limitations": [
-    "No original full-system configuration snapshots, checkpoint file hashes or backend revisions are inferred.",
-    "No baseline-specific training hyperparameters are guessed.",
-    "The synthetic suite has its own executable configuration and manifest."
+    "Original system configuration snapshots, checkpoint hashes and backend revisions are unavailable in this release.",
+    "This release omits baseline-specific training hyperparameters.",
+    "The synthetic workload configuration is recorded in trace_suite/outputs/manifest.json."
   ],
   "reported_sweeps": {
     "Total validator population N": [

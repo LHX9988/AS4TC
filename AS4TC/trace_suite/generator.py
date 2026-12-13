@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate explicitly synthetic, causally structured MAS workload/fault traces.
+"""Generate synthetic MAS task graphs, message schedules, and fault events.
 
-This is NOT an LLM, ledger, cryptographic, or end-to-end performance simulator.
-No parameters are fitted to previously reported performance results.
+The traces describe workload inputs before model inference and ledger execution.
 """
 from __future__ import annotations
 
@@ -373,12 +372,19 @@ def main():
                     total_measurement_tasks=sum(x["tasks"] for x in runs),
                     total_measurement_messages=sum(x["messages"] for x in runs),
                     sample_records=sample_records,
-                    statistics="Run-level mean and two-sided Student-t 95% CI across seeds. No CI for model discrepancy.",
-                    validation="Every message has valid same-task parents; parent nominal times strictly precede children; replay targets predate attempts; one seed regenerated exactly.",
+                    statistics="Two-sided 95% Student's t intervals quantify uncertainty in mean metrics across seeds under the specified workload model.",
+                    validation="The generator checks parent links, event times and replay targets, then repeats the first run and compares its summary.",
                     generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     environment=dict(python=sys.version.split()[0], numpy=np.__version__, scipy=scipy.__version__, platform=platform.platform()),
                     execution_wall_seconds=time.perf_counter() - started,
-                    exclusions=["No LLM execution or tokenization", "No cryptographic proof, signing, or verification", "No BFT or queue simulation", "No SLA, detection, throughput, availability, or hardware benchmark", "No reconstruction of original real MAS logs", "No calibration to existing manuscript performance outcomes"])
+                    exclusions=[
+                        "LLM inference and tokenization",
+                        "Cryptographic proof generation, signing and verification",
+                        "BFT execution and queue simulation",
+                        "SLA, detection, throughput, availability and hardware benchmarking",
+                        "Reconstruction of real MAS logs",
+                        "Calibration against performance metrics reported in the manuscript",
+                    ])
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({k: manifest[k] for k in ["total_simulated_run_records", "total_measurement_tasks", "total_measurement_messages", "execution_wall_seconds"]}), flush=True)
 

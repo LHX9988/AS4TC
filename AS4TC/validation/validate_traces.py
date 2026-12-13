@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent integrity audit of the newly generated synthetic trace artifacts."""
+"""Check synthetic trace records, summary statistics and the generator digest."""
 import csv
 import gzip
 import hashlib
@@ -148,7 +148,7 @@ def main():
         assert (OUT / filename).is_file(), f"Missing {filename}"
     assert {p.name for p in (OUT / 'samples').iterdir() if p.is_dir()} == {
         'large_seed1000', 'long_seed1000', 'adversarial_seed1000'}
-    report = {'origin': 'independent audit of synthetic artifacts', 'samples': [], 'all_run_statistics': None}
+    report = {'origin': 'validation/validate_traces.py', 'samples': [], 'all_run_statistics': None}
     for directory in sorted((OUT / 'samples').iterdir()):
         if (directory / 'run_summary.json').exists():
             report['samples'].append(audit_sample(directory))

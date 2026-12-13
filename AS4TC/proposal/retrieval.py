@@ -1,5 +1,6 @@
-"""Reference implementation for released features and externally verified records.
-No cryptographic authentication, privacy mechanism or system-level execution here.
+"""Build descriptors, retrieve verified episodes and assemble placement prompts.
+
+The caller authenticates records and applies privacy controls before retrieval.
 """
 from dataclasses import dataclass
 import json
@@ -82,7 +83,7 @@ def prompt(constraints, observation, selected, active_placement):
 
 
 if __name__ == "__main__":
-    # Toy fixtures test the interface only. They are never used as evidence.
+    # Test retrieval and prompt assembly with synthetic records.
     g = descriptor([1, 0], [0, 1], [1.4, 0.2], np.zeros((2, 384)), 0.3, 8)
     assert len(g) == 416 and np.isclose(np.linalg.norm(g), 1)
     assert np.all(normalized(np.zeros(416)) == 0)
