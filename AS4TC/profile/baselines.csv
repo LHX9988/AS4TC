@@ -1,0 +1,13 @@
+method,comparison,retained_mechanism,adaptation,scope
+WBFT,sharding,weighted Byzantine consensus and hierarchical clustering,service events enter via corresponding ledger endpoints and cross-group traffic is counted,cluster-level comparison
+DBDSA+,sharding,PPO-based dynamic sharding,translate capsule arrivals and pending ledger demand into controller observations and apply its validator assignments,system comparison
+SAC-GA,sharding,SAC tuning and genetic partitioning,score validator partitions using capsule workload plus reputation and resource information,system comparison
+BSAF,circulation,AIGC accountability,producer and consumer act as provider and requester for each intermediate service record,system comparison
+AIGC-CM,circulation,feature-based hashing and provenance DAG,register each intermediate segment with producer and task metadata,system comparison
+SAC-GA-HV,circulation,SAC-GA with SHA-256,compare the received payload digest with its registered digest,integrity reference
+Graph+LS,placement,capacity-constrained partitioning with local search,retain semantic inputs and retrieved placements with the common guard,controlled ablation
+w/o RAG,placement,same proposer,omit retrieved episodes,controlled ablation
+History-only,placement,history,submit retrieved placements to the common acceptance procedure,controlled ablation
+Greedy-only,placement,local optimization,perform feasible cost-reducing moves or swaps from the incumbent,controlled ablation
+w/o Semantic Inputs,placement,proposer and retrieval,withhold semantic inputs while retaining the full scoring objective,controlled ablation
+Fixed Placement,placement,initial agent assignment and shard count,retain mandatory validator maintenance,controlled ablation

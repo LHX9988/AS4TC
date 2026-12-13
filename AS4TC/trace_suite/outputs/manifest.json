@@ -1,0 +1,295 @@
+{
+  "origin": "SYNTHETIC_GENERATED_TRACE",
+  "generator_version": "1.0",
+  "parameters": {
+    "origin": "SYNTHETIC_GENERATED_TRACE",
+    "validators": 120,
+    "initial_validator_shards": 6,
+    "malicious_validator_fraction": 0.1,
+    "warmup_s": 60.0,
+    "measurement_s": 600.0,
+    "horizon_s": 660.0,
+    "baseline_tasks_per_agent_s": 0.01,
+    "burst_period_s": 60.0,
+    "burst_duration_s": 10.0,
+    "burst_rate_multiplier": 2.0,
+    "background_rate_multiplier": 0.8,
+    "template_probabilities": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "content_labels": [
+      "text",
+      "code",
+      "embedding"
+    ],
+    "content_probabilities": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "communities": 6,
+    "node_in_base_community_probability": 0.85,
+    "nominal_step_fixed_s": 0.02,
+    "nominal_step_lognormal_median_s": 0.1,
+    "nominal_step_lognormal_sigma": 0.35,
+    "service_attack_attempt_probability": 0.2,
+    "service_attack_types": [
+      "replay",
+      "payload_modification",
+      "parent_manipulation"
+    ],
+    "validator_attack_attempt_probability": 0.2,
+    "validator_attack_types": [
+      "vote_omission",
+      "equivocation",
+      "delayed_vote"
+    ],
+    "validator_opportunity_period_s": 1.0,
+    "initial_view_timeout_ms": 200,
+    "delayed_vote_ms": 400,
+    "agent_role_rule": "agent_id modulo 5",
+    "agent_community_rule": "floor(agent_id / 5) modulo 6",
+    "dynamic_community_drift": false,
+    "measurement_counting": "tasks released in [60,660), including all descendant messages and nominal tails",
+    "RNG_stream_ids": {
+      "arrivals": 1,
+      "template_and_content": 2,
+      "role_assignment": 3,
+      "nominal_step_times": 4,
+      "service_identities": 5,
+      "service_attack_attempts": 6,
+      "validator_identities": 7,
+      "validator_attack_attempts": 8
+    }
+  },
+  "scenarios": {
+    "large": {
+      "agents": 1000,
+      "tokens_per_capsule": 512,
+      "malicious_service_fraction": 0.1,
+      "expected_tasks_per_s": 10.0,
+      "expected_capsules_per_s": 56.0
+    },
+    "long": {
+      "agents": 600,
+      "tokens_per_capsule": 4096,
+      "malicious_service_fraction": 0.1,
+      "expected_tasks_per_s": 6.0,
+      "expected_capsules_per_s": 33.599999999999994
+    },
+    "adversarial": {
+      "agents": 600,
+      "tokens_per_capsule": 512,
+      "malicious_service_fraction": 0.25,
+      "expected_tasks_per_s": 6.0,
+      "expected_capsules_per_s": 33.599999999999994
+    }
+  },
+  "templates": {
+    "chain": {
+      "roles": [
+        "planner",
+        "retriever",
+        "executor",
+        "reviewer"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "fork_join": {
+      "roles": [
+        "planner",
+        "retriever",
+        "retriever",
+        "executor",
+        "reviewer",
+        "aggregator"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    "multi_stage": {
+      "roles": [
+        "planner",
+        "retriever",
+        "retriever",
+        "executor",
+        "executor",
+        "reviewer",
+        "reviewer",
+        "aggregator"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    }
+  },
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049
+  ],
+  "sample_seed": 1000,
+  "total_simulated_run_records": 150,
+  "total_measurement_tasks": 659385,
+  "total_measurement_messages": 3684994,
+  "sample_records": {
+    "samples/adversarial_seed1000/interaction_edges.csv.gz": 22200,
+    "samples/adversarial_seed1000/messages.csv.gz": 22518,
+    "samples/adversarial_seed1000/service_fault_overlay.csv.gz": 1050,
+    "samples/adversarial_seed1000/tasks.csv.gz": 3992,
+    "samples/adversarial_seed1000/validator_fault_overlay.csv.gz": 1568,
+    "samples/large_seed1000/interaction_edges.csv.gz": 36661,
+    "samples/large_seed1000/messages.csv.gz": 36981,
+    "samples/large_seed1000/service_fault_overlay.csv.gz": 723,
+    "samples/large_seed1000/tasks.csv.gz": 6631,
+    "samples/large_seed1000/validator_fault_overlay.csv.gz": 1568,
+    "samples/long_seed1000/interaction_edges.csv.gz": 22200,
+    "samples/long_seed1000/messages.csv.gz": 22518,
+    "samples/long_seed1000/service_fault_overlay.csv.gz": 450,
+    "samples/long_seed1000/tasks.csv.gz": 3992,
+    "samples/long_seed1000/validator_fault_overlay.csv.gz": 1568
+  },
+  "statistics": "Run-level mean and two-sided Student-t 95% CI across seeds. No CI for model discrepancy.",
+  "validation": "Every message has valid same-task parents; parent nominal times strictly precede children; replay targets predate attempts; one seed regenerated exactly.",
+  "generator_sha256": "5e85e05f2d2832478fe28b198c7f2db09224b04193b9db241f1c5b5784e25aac",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "execution_wall_seconds": 98.94696026099973,
+  "exclusions": [
+    "No LLM execution or tokenization",
+    "No cryptographic proof, signing, or verification",
+    "No BFT or queue simulation",
+    "No SLA, detection, throughput, availability, or hardware benchmark",
+    "No reconstruction of original real MAS logs",
+    "No calibration to existing manuscript performance outcomes"
+  ]
+}

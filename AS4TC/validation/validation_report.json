@@ -1,0 +1,36 @@
+{
+  "origin": "independent audit of synthetic artifacts",
+  "samples": [
+    {
+      "directory": "adversarial_seed1000",
+      "tasks_including_warmup": 3992,
+      "messages_including_warmup": 22518,
+      "measurement_tasks": 3595,
+      "measurement_messages": 20249,
+      "valid": true
+    },
+    {
+      "directory": "large_seed1000",
+      "tasks_including_warmup": 6631,
+      "messages_including_warmup": 36981,
+      "measurement_tasks": 6029,
+      "measurement_messages": 33580,
+      "valid": true
+    },
+    {
+      "directory": "long_seed1000",
+      "tasks_including_warmup": 3992,
+      "messages_including_warmup": 22518,
+      "measurement_tasks": 3595,
+      "measurement_messages": 20249,
+      "valid": true
+    }
+  ],
+  "all_run_statistics": {
+    "rows": 150,
+    "seed_count_per_group": 50,
+    "means_and_CIs_checked": 165,
+    "valid": true
+  },
+  "source_hash_matches_manifest": true
+}

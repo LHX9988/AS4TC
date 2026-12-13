@@ -1,0 +1,1172 @@
+{
+  "large": {
+    "runs": 50,
+    "metrics": {
+      "agents": {
+        "mean": 1000.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 1000.0,
+        "maximum": 1000.0
+      },
+      "malicious_service_agents": {
+        "mean": 100.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 100.0,
+        "maximum": 100.0
+      },
+      "malicious_validators": {
+        "mean": 12.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 12.0,
+        "maximum": 12.0
+      },
+      "tasks": {
+        "mean": 6009.22,
+        "sd": 84.17142129764298,
+        "ci95_half": 23.92125325539644,
+        "minimum": 5791.0,
+        "maximum": 6220.0
+      },
+      "messages": {
+        "mean": 33569.68,
+        "sd": 492.4509895846054,
+        "ci95_half": 139.95302272570527,
+        "minimum": 32411.0,
+        "maximum": 34702.0
+      },
+      "tasks_including_warmup": {
+        "mean": 6615.74,
+        "sd": 88.59258042365879,
+        "ci95_half": 25.177732776656384,
+        "minimum": 6375.0,
+        "maximum": 6834.0
+      },
+      "messages_including_warmup": {
+        "mean": 36967.1,
+        "sd": 510.5077204637176,
+        "ci95_half": 145.0846888620816,
+        "minimum": 35662.0,
+        "maximum": 38149.0
+      },
+      "mean_exchanges_per_task": {
+        "mean": 5.586393146998181,
+        "sd": 0.030664055156088943,
+        "ci95_half": 0.0087146280521081,
+        "minimum": 5.525352585627938,
+        "maximum": 5.656881045307992
+      },
+      "mean_operations_per_task": {
+        "mean": 5.591905748703129,
+        "sd": 0.01808856359046126,
+        "ci95_half": 0.00514071289284364,
+        "minimum": 5.554004652708541,
+        "maximum": 5.632784659765824
+      },
+      "mean_dependency_depth_edges": {
+        "mean": 3.5974183504080774,
+        "sd": 0.00643652834884262,
+        "ci95_half": 0.0018292411170501947,
+        "minimum": 3.5776005317381188,
+        "maximum": 3.6096715629641856
+      },
+      "mean_parent_count_per_message": {
+        "mean": 0.8565248051349559,
+        "sd": 0.0015218408358604913,
+        "ci95_half": 0.00043250238011654477,
+        "minimum": 0.8533531860585251,
+        "maximum": 0.8599412047036237
+      },
+      "mean_interarrival_ms": {
+        "mean": 99.84713051932513,
+        "sd": 1.4011129333511834,
+        "ci95_half": 0.39819188985280446,
+        "minimum": 96.38954458257652,
+        "maximum": 103.6132685508257
+      },
+      "interarrival_cv": {
+        "mean": 1.1158601268977208,
+        "sd": 0.017173768949575997,
+        "ci95_half": 0.004880731132479702,
+        "minimum": 1.0818483325239063,
+        "maximum": 1.1601390127451021
+      },
+      "burst_task_fraction_pct": {
+        "mean": 33.39408897129706,
+        "sd": 0.6454482371927388,
+        "ci95_half": 0.18343435939543837,
+        "minimum": 32.2655989322656,
+        "maximum": 34.933468081522655
+      },
+      "mean_declared_tokens_per_capsule": {
+        "mean": 512.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "nominal_message_release_rate_s": {
+        "mean": 55.949466666666666,
+        "sd": 0.8207516493076757,
+        "ci95_half": 0.23325503787617546,
+        "minimum": 54.01833333333333,
+        "maximum": 57.836666666666666
+      },
+      "nominal_declared_token_rate_s": {
+        "mean": 28646.126933333333,
+        "sd": 420.22484444553,
+        "ci95_half": 119.42657939260184,
+        "minimum": 27657.386666666665,
+        "maximum": 29612.373333333333
+      },
+      "unique_agents_used": {
+        "mean": 1000.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 1000.0,
+        "maximum": 1000.0
+      },
+      "unique_directed_A2A_edges": {
+        "mean": 24394.9,
+        "sd": 275.0930269370486,
+        "ci95_half": 78.18057322431132,
+        "minimum": 23868.0,
+        "maximum": 24964.0
+      },
+      "same_semantic_community_exchange_pct": {
+        "mean": 72.73295698626511,
+        "sd": 0.3718791791091693,
+        "ci95_half": 0.10568689332715922,
+        "minimum": 71.9695172577393,
+        "maximum": 73.77999581627469
+      },
+      "service_malicious_source_messages": {
+        "mean": 3388.0,
+        "sd": 207.27079792742003,
+        "ci95_half": 58.905709007063614,
+        "minimum": 2943.0,
+        "maximum": 3813.0
+      },
+      "service_attack_attempts": {
+        "mean": 673.96,
+        "sd": 50.894833545583516,
+        "ci95_half": 14.464151654633422,
+        "minimum": 551.0,
+        "maximum": 784.0
+      },
+      "service_applicable_attacks": {
+        "mean": 609.2,
+        "sd": 47.85522384212189,
+        "ci95_half": 13.600304134975321,
+        "minimum": 488.0,
+        "maximum": 703.0
+      },
+      "service_skipped_attacks": {
+        "mean": 64.76,
+        "sd": 12.859618809216988,
+        "ci95_half": 3.65466322845321,
+        "minimum": 34.0,
+        "maximum": 111.0
+      },
+      "service_attack_attempt_fraction_pct": {
+        "mean": 19.88598116058034,
+        "sd": 0.715024752571197,
+        "ci95_half": 0.20320778628234648,
+        "minimum": 18.470764617691156,
+        "maximum": 21.70839469808542
+      },
+      "validator_opportunities": {
+        "mean": 72000.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 72000.0,
+        "maximum": 72000.0
+      },
+      "malicious_validator_opportunities": {
+        "mean": 7200.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 7200.0,
+        "maximum": 7200.0
+      },
+      "validator_attack_attempts": {
+        "mean": 1433.52,
+        "sd": 31.33377912550151,
+        "ci95_half": 8.90496149826527,
+        "minimum": 1371.0,
+        "maximum": 1516.0
+      },
+      "validator_attack_fraction_pct": {
+        "mean": 19.91,
+        "sd": 0.4351913767430765,
+        "ci95_half": 0.12368002080923984,
+        "minimum": 19.041666666666668,
+        "maximum": 21.055555555555557
+      },
+      "max_initial_shard_bad_validators": {
+        "mean": 4.0,
+        "sd": 0.8571428571428572,
+        "ci95_half": 0.24359730471062563,
+        "minimum": 3.0,
+        "maximum": 6.0
+      },
+      "measurement_messages_nominally_after_660": {
+        "mean": 11.84,
+        "sd": 8.990607343676135,
+        "ci95_half": 2.5551023360695746,
+        "minimum": 0.0,
+        "maximum": 44.0
+      },
+      "tasks_chain": {
+        "mean": 2419.24,
+        "sd": 53.13347075324286,
+        "ci95_half": 15.10036530964595,
+        "minimum": 2306.0,
+        "maximum": 2542.0
+      },
+      "task_fraction_chain_pct": {
+        "mean": 40.2581649591923,
+        "sd": 0.6436528348842573,
+        "ci95_half": 0.18292411170501813,
+        "minimum": 39.03284370358145,
+        "maximum": 42.2399468261881
+      },
+      "tasks_fork_join": {
+        "mean": 2396.96,
+        "sd": 50.69635900463199,
+        "ci95_half": 14.40774581419904,
+        "minimum": 2276.0,
+        "maximum": 2517.0
+      },
+      "task_fraction_fork_join_pct": {
+        "mean": 39.888382646458936,
+        "sd": 0.6523039714438299,
+        "ci95_half": 0.1853827375117128,
+        "minimum": 37.819873712196745,
+        "maximum": 41.734693877551024
+      },
+      "tasks_multi_stage": {
+        "mean": 1193.02,
+        "sd": 31.328079600073977,
+        "ci95_half": 8.903341711060946,
+        "minimum": 1110.0,
+        "maximum": 1270.0
+      },
+      "task_fraction_multi_stage_pct": {
+        "mean": 19.853452394348764,
+        "sd": 0.45547385181133926,
+        "ci95_half": 0.12944423644531064,
+        "minimum": 18.877551020408163,
+        "maximum": 20.770405565925675
+      },
+      "task_content_text": {
+        "mean": 3604.42,
+        "sd": 63.62392375097113,
+        "ci95_half": 18.081719064326077,
+        "minimum": 3454.0,
+        "maximum": 3727.0
+      },
+      "task_content_text_pct": {
+        "mean": 59.98264271838476,
+        "sd": 0.7460362764701125,
+        "ci95_half": 0.21202116385854894,
+        "minimum": 58.15369425703472,
+        "maximum": 61.48222000664673
+      },
+      "message_content_text_pct": {
+        "mean": 59.99674208241117,
+        "sd": 0.8083771695029878,
+        "ci95_half": 0.22973824962728773,
+        "minimum": 58.20419858487808,
+        "maximum": 61.97644372333394
+      },
+      "task_content_code": {
+        "mean": 1802.34,
+        "sd": 45.2654799319458,
+        "ci95_half": 12.86430705916406,
+        "minimum": 1726.0,
+        "maximum": 1915.0
+      },
+      "task_content_code_pct": {
+        "mean": 29.99258238614336,
+        "sd": 0.6099989199217141,
+        "ci95_half": 0.17335977489754267,
+        "minimum": 28.747092057161847,
+        "maximum": 31.75893008295243
+      },
+      "message_content_code_pct": {
+        "mean": 29.994639242755046,
+        "sd": 0.6635120099176585,
+        "ci95_half": 0.18856802680225004,
+        "minimum": 28.315606033291267,
+        "maximum": 31.405554887579655
+      },
+      "task_content_embedding": {
+        "mean": 602.46,
+        "sd": 28.93709574584294,
+        "ci95_half": 8.223831618147424,
+        "minimum": 551.0,
+        "maximum": 678.0
+      },
+      "task_content_embedding_pct": {
+        "mean": 10.02477489547188,
+        "sd": 0.4411835699503649,
+        "ci95_half": 0.12538298327627406,
+        "minimum": 9.116479152878888,
+        "maximum": 11.3
+      },
+      "message_content_embedding_pct": {
+        "mean": 10.008618674833789,
+        "sd": 0.4670129916693984,
+        "ci95_half": 0.1327236237080965,
+        "minimum": 9.044363461133031,
+        "maximum": 11.0700124282417
+      },
+      "service_attempts_replay": {
+        "mean": 222.3,
+        "sd": 21.06186223524232,
+        "ci95_half": 5.985715018140131,
+        "minimum": 187.0,
+        "maximum": 269.0
+      },
+      "service_applicable_replay": {
+        "mean": 222.02,
+        "sd": 21.013591325810143,
+        "ci95_half": 5.971996577467588,
+        "minimum": 187.0,
+        "maximum": 269.0
+      },
+      "service_attempts_payload_modification": {
+        "mean": 226.0,
+        "sd": 20.98006828649808,
+        "ci95_half": 5.96246943510844,
+        "minimum": 184.0,
+        "maximum": 274.0
+      },
+      "service_applicable_payload_modification": {
+        "mean": 226.0,
+        "sd": 20.98006828649808,
+        "ci95_half": 5.96246943510844,
+        "minimum": 184.0,
+        "maximum": 274.0
+      },
+      "service_attempts_parent_manipulation": {
+        "mean": 225.66,
+        "sd": 19.348163441821256,
+        "ci95_half": 5.498687209783038,
+        "minimum": 180.0,
+        "maximum": 274.0
+      },
+      "service_applicable_parent_manipulation": {
+        "mean": 161.18,
+        "sd": 17.8630733009497,
+        "ci95_half": 5.076629261619632,
+        "minimum": 117.0,
+        "maximum": 199.0
+      },
+      "validator_attempts_vote_omission": {
+        "mean": 480.46,
+        "sd": 17.791548096595456,
+        "ci95_half": 5.056302023453466,
+        "minimum": 443.0,
+        "maximum": 516.0
+      },
+      "validator_attempts_equivocation": {
+        "mean": 480.24,
+        "sd": 20.114529219305275,
+        "ci95_half": 5.716485953903537,
+        "minimum": 422.0,
+        "maximum": 533.0
+      },
+      "validator_attempts_delayed_vote": {
+        "mean": 472.82,
+        "sd": 18.014382009485463,
+        "ci95_half": 5.119630720794616,
+        "minimum": 432.0,
+        "maximum": 511.0
+      }
+    }
+  },
+  "long": {
+    "runs": 50,
+    "metrics": {
+      "agents": {
+        "mean": 600.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 600.0,
+        "maximum": 600.0
+      },
+      "malicious_service_agents": {
+        "mean": 60.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 60.0,
+        "maximum": 60.0
+      },
+      "malicious_validators": {
+        "mean": 12.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 12.0,
+        "maximum": 12.0
+      },
+      "tasks": {
+        "mean": 3589.24,
+        "sd": 66.20671400690293,
+        "ci95_half": 18.815739933466904,
+        "minimum": 3457.0,
+        "maximum": 3743.0
+      },
+      "messages": {
+        "mean": 20065.1,
+        "sd": 412.04256021504796,
+        "ci95_half": 117.10119994352655,
+        "minimum": 19315.0,
+        "maximum": 21228.0
+      },
+      "tasks_including_warmup": {
+        "mean": 3950.18,
+        "sd": 68.53025251816953,
+        "ci95_half": 19.4760822719921,
+        "minimum": 3817.0,
+        "maximum": 4118.0
+      },
+      "messages_including_warmup": {
+        "mean": 22090.66,
+        "sd": 426.68210266508004,
+        "ci95_half": 121.26171187372192,
+        "minimum": 21208.0,
+        "maximum": 23300.0
+      },
+      "mean_exchanges_per_task": {
+        "mean": 5.590291446885578,
+        "sd": 0.042887637962772396,
+        "ci95_half": 0.012188531848659204,
+        "minimum": 5.499860840523239,
+        "maximum": 5.671386588298157
+      },
+      "mean_operations_per_task": {
+        "mean": 5.594050130501149,
+        "sd": 0.025134401240598042,
+        "ci95_half": 0.007143117797345935,
+        "minimum": 5.536877261341497,
+        "maximum": 5.640929735506278
+      },
+      "mean_dependency_depth_edges": {
+        "mean": 3.5978088141167177,
+        "sd": 0.008788133062490098,
+        "ci95_half": 0.0024975597820377443,
+        "minimum": 3.573893682159755,
+        "maximum": 3.616389872039205
+      },
+      "mean_parent_count_per_message": {
+        "mean": 0.8567390475976674,
+        "sd": 0.002176862839286761,
+        "ci95_half": 0.0006186575737708039,
+        "minimum": 0.8521363173957274,
+        "maximum": 0.8609143593045718
+      },
+      "mean_interarrival_ms": {
+        "mean": 167.2031543070152,
+        "sd": 3.0750935905372105,
+        "ci95_half": 0.8739319287857487,
+        "minimum": 160.26049058916024,
+        "maximum": 173.58090688904528
+      },
+      "interarrival_cv": {
+        "mean": 1.1137080159391244,
+        "sd": 0.018356165822873916,
+        "ci95_half": 0.005216764605818953,
+        "minimum": 1.0723439088163897,
+        "maximum": 1.1559797350906063
+      },
+      "burst_task_fraction_pct": {
+        "mean": 33.15973743050178,
+        "sd": 0.913240352700767,
+        "ci95_half": 0.25954003654936925,
+        "minimum": 31.470264317180618,
+        "maximum": 35.48022598870057
+      },
+      "mean_declared_tokens_per_capsule": {
+        "mean": 4096.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 4096.0,
+        "maximum": 4096.0
+      },
+      "nominal_message_release_rate_s": {
+        "mean": 33.441833333333335,
+        "sd": 0.6867376003584136,
+        "ci95_half": 0.19516866657254434,
+        "minimum": 32.19166666666667,
+        "maximum": 35.38
+      },
+      "nominal_declared_token_rate_s": {
+        "mean": 136977.74933333334,
+        "sd": 2812.877211068062,
+        "ci95_half": 799.4108582811416,
+        "minimum": 131857.06666666668,
+        "maximum": 144916.48
+      },
+      "unique_agents_used": {
+        "mean": 600.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 600.0,
+        "maximum": 600.0
+      },
+      "unique_directed_A2A_edges": {
+        "mean": 12396.66,
+        "sd": 181.93816060880215,
+        "ci95_half": 51.70625313969864,
+        "minimum": 12047.0,
+        "maximum": 12836.0
+      },
+      "same_semantic_community_exchange_pct": {
+        "mean": 72.79206303321865,
+        "sd": 0.5609154806860456,
+        "ci95_half": 0.15941041580984994,
+        "minimum": 71.56927117531188,
+        "maximum": 74.42494546896688
+      },
+      "service_malicious_source_messages": {
+        "mean": 2046.7,
+        "sd": 160.59103210278192,
+        "ci95_half": 45.63946634442443,
+        "minimum": 1764.0,
+        "maximum": 2415.0
+      },
+      "service_attack_attempts": {
+        "mean": 410.46,
+        "sd": 37.3260373094237,
+        "ci95_half": 10.607942431454509,
+        "minimum": 343.0,
+        "maximum": 518.0
+      },
+      "service_applicable_attacks": {
+        "mean": 371.46,
+        "sd": 35.247353352661065,
+        "ci95_half": 10.017186987373146,
+        "minimum": 309.0,
+        "maximum": 464.0
+      },
+      "service_skipped_attacks": {
+        "mean": 39.0,
+        "sd": 10.38051549976283,
+        "ci95_half": 2.9501098634572807,
+        "minimum": 19.0,
+        "maximum": 69.0
+      },
+      "service_attack_attempt_fraction_pct": {
+        "mean": 20.050726142181308,
+        "sd": 0.7796295074158995,
+        "ci95_half": 0.22156825445928344,
+        "minimum": 18.510523475445225,
+        "maximum": 21.982758620689655
+      },
+      "validator_opportunities": {
+        "mean": 72000.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 72000.0,
+        "maximum": 72000.0
+      },
+      "malicious_validator_opportunities": {
+        "mean": 7200.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 7200.0,
+        "maximum": 7200.0
+      },
+      "validator_attack_attempts": {
+        "mean": 1433.52,
+        "sd": 31.33377912550151,
+        "ci95_half": 8.90496149826527,
+        "minimum": 1371.0,
+        "maximum": 1516.0
+      },
+      "validator_attack_fraction_pct": {
+        "mean": 19.91,
+        "sd": 0.4351913767430765,
+        "ci95_half": 0.12368002080923984,
+        "minimum": 19.041666666666668,
+        "maximum": 21.055555555555557
+      },
+      "max_initial_shard_bad_validators": {
+        "mean": 4.0,
+        "sd": 0.8571428571428572,
+        "ci95_half": 0.24359730471062563,
+        "minimum": 3.0,
+        "maximum": 6.0
+      },
+      "measurement_messages_nominally_after_660": {
+        "mean": 8.66,
+        "sd": 5.794473087981938,
+        "ci95_half": 1.6467710308590984,
+        "minimum": 0.0,
+        "maximum": 26.0
+      },
+      "tasks_chain": {
+        "mean": 1443.58,
+        "sd": 41.833045233037815,
+        "ci95_half": 11.88881991103998,
+        "minimum": 1341.0,
+        "maximum": 1531.0
+      },
+      "task_fraction_chain_pct": {
+        "mean": 40.21911858832822,
+        "sd": 0.8788133062490069,
+        "ci95_half": 0.24975597820377357,
+        "minimum": 38.3610127960795,
+        "maximum": 42.61063178402449
+      },
+      "tasks_fork_join": {
+        "mean": 1430.56,
+        "sd": 39.22835292832708,
+        "ci95_half": 11.148574548507261,
+        "minimum": 1332.0,
+        "maximum": 1523.0
+      },
+      "task_fraction_fork_join_pct": {
+        "mean": 39.859256298286155,
+        "sd": 0.9189260826155775,
+        "ci95_half": 0.2611559031123564,
+        "minimum": 37.48293748293748,
+        "maximum": 42.02082746974388
+      },
+      "tasks_multi_stage": {
+        "mean": 715.1,
+        "sd": 28.972365439909694,
+        "ci95_half": 8.233855154295494,
+        "minimum": 646.0,
+        "maximum": 786.0
+      },
+      "task_fraction_multi_stage_pct": {
+        "mean": 19.92162511338562,
+        "sd": 0.6630025660353908,
+        "ci95_half": 0.18842324445285805,
+        "minimum": 18.181818181818183,
+        "maximum": 21.266721266721266
+      },
+      "task_content_text": {
+        "mean": 2150.96,
+        "sd": 50.59118258256117,
+        "ci95_half": 14.37785500577422,
+        "minimum": 2052.0,
+        "maximum": 2244.0
+      },
+      "task_content_text_pct": {
+        "mean": 59.92811138088672,
+        "sd": 0.8848284515707636,
+        "ci95_half": 0.2514654635895667,
+        "minimum": 58.160983789826716,
+        "maximum": 61.58068057080132
+      },
+      "message_content_text_pct": {
+        "mean": 59.944537828101744,
+        "sd": 1.0131515865182088,
+        "ci95_half": 0.2879344950289848,
+        "minimum": 57.65091478328931,
+        "maximum": 61.85415717828045
+      },
+      "task_content_code": {
+        "mean": 1079.98,
+        "sd": 32.69243811960315,
+        "ci95_half": 9.291088112079947,
+        "minimum": 1016.0,
+        "maximum": 1136.0
+      },
+      "task_content_code_pct": {
+        "mean": 30.09042360214803,
+        "sd": 0.7678733681880908,
+        "ci95_half": 0.21822719665797022,
+        "minimum": 28.3328694684108,
+        "maximum": 31.89098061253161
+      },
+      "message_content_code_pct": {
+        "mean": 30.084813452752623,
+        "sd": 0.8408394190643379,
+        "ci95_half": 0.2389639188749411,
+        "minimum": 27.7263296391883,
+        "maximum": 31.91831807665225
+      },
+      "task_content_embedding": {
+        "mean": 358.3,
+        "sd": 21.382092450249587,
+        "ci95_half": 6.0767234382799185,
+        "minimum": 299.0,
+        "maximum": 409.0
+      },
+      "task_content_embedding_pct": {
+        "mean": 9.981465016965247,
+        "sd": 0.5457892852038734,
+        "ci95_half": 0.15511159861820287,
+        "minimum": 8.594423684966944,
+        "maximum": 11.074380165289256
+      },
+      "message_content_embedding_pct": {
+        "mean": 9.97064871914562,
+        "sd": 0.613368708990233,
+        "ci95_half": 0.17431745835449963,
+        "minimum": 8.469272596696419,
+        "maximum": 11.09480481361902
+      },
+      "service_attempts_replay": {
+        "mean": 136.16,
+        "sd": 14.904265928154356,
+        "ci95_half": 4.235745510253613,
+        "minimum": 111.0,
+        "maximum": 173.0
+      },
+      "service_applicable_replay": {
+        "mean": 136.06,
+        "sd": 14.879666992104305,
+        "ci95_half": 4.228754569979649,
+        "minimum": 111.0,
+        "maximum": 173.0
+      },
+      "service_attempts_payload_modification": {
+        "mean": 135.9,
+        "sd": 14.932842861236013,
+        "ci95_half": 4.243866984775132,
+        "minimum": 109.0,
+        "maximum": 172.0
+      },
+      "service_applicable_payload_modification": {
+        "mean": 135.9,
+        "sd": 14.932842861236013,
+        "ci95_half": 4.243866984775132,
+        "minimum": 109.0,
+        "maximum": 172.0
+      },
+      "service_attempts_parent_manipulation": {
+        "mean": 138.4,
+        "sd": 16.836549164098383,
+        "ci95_half": 4.784894329836019,
+        "minimum": 105.0,
+        "maximum": 185.0
+      },
+      "service_applicable_parent_manipulation": {
+        "mean": 99.5,
+        "sd": 17.106210830560688,
+        "ci95_half": 4.8615313274923455,
+        "minimum": 68.0,
+        "maximum": 154.0
+      },
+      "validator_attempts_vote_omission": {
+        "mean": 480.46,
+        "sd": 17.791548096595456,
+        "ci95_half": 5.056302023453466,
+        "minimum": 443.0,
+        "maximum": 516.0
+      },
+      "validator_attempts_equivocation": {
+        "mean": 480.24,
+        "sd": 20.114529219305275,
+        "ci95_half": 5.716485953903537,
+        "minimum": 422.0,
+        "maximum": 533.0
+      },
+      "validator_attempts_delayed_vote": {
+        "mean": 472.82,
+        "sd": 18.014382009485463,
+        "ci95_half": 5.119630720794616,
+        "minimum": 432.0,
+        "maximum": 511.0
+      }
+    }
+  },
+  "adversarial": {
+    "runs": 50,
+    "metrics": {
+      "agents": {
+        "mean": 600.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 600.0,
+        "maximum": 600.0
+      },
+      "malicious_service_agents": {
+        "mean": 150.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 150.0,
+        "maximum": 150.0
+      },
+      "malicious_validators": {
+        "mean": 12.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 12.0,
+        "maximum": 12.0
+      },
+      "tasks": {
+        "mean": 3589.24,
+        "sd": 66.20671400690293,
+        "ci95_half": 18.815739933466904,
+        "minimum": 3457.0,
+        "maximum": 3743.0
+      },
+      "messages": {
+        "mean": 20065.1,
+        "sd": 412.04256021504796,
+        "ci95_half": 117.10119994352655,
+        "minimum": 19315.0,
+        "maximum": 21228.0
+      },
+      "tasks_including_warmup": {
+        "mean": 3950.18,
+        "sd": 68.53025251816953,
+        "ci95_half": 19.4760822719921,
+        "minimum": 3817.0,
+        "maximum": 4118.0
+      },
+      "messages_including_warmup": {
+        "mean": 22090.66,
+        "sd": 426.68210266508004,
+        "ci95_half": 121.26171187372192,
+        "minimum": 21208.0,
+        "maximum": 23300.0
+      },
+      "mean_exchanges_per_task": {
+        "mean": 5.590291446885578,
+        "sd": 0.042887637962772396,
+        "ci95_half": 0.012188531848659204,
+        "minimum": 5.499860840523239,
+        "maximum": 5.671386588298157
+      },
+      "mean_operations_per_task": {
+        "mean": 5.594050130501149,
+        "sd": 0.025134401240598042,
+        "ci95_half": 0.007143117797345935,
+        "minimum": 5.536877261341497,
+        "maximum": 5.640929735506278
+      },
+      "mean_dependency_depth_edges": {
+        "mean": 3.5978088141167177,
+        "sd": 0.008788133062490098,
+        "ci95_half": 0.0024975597820377443,
+        "minimum": 3.573893682159755,
+        "maximum": 3.616389872039205
+      },
+      "mean_parent_count_per_message": {
+        "mean": 0.8567390475976674,
+        "sd": 0.002176862839286761,
+        "ci95_half": 0.0006186575737708039,
+        "minimum": 0.8521363173957274,
+        "maximum": 0.8609143593045718
+      },
+      "mean_interarrival_ms": {
+        "mean": 167.2031543070152,
+        "sd": 3.0750935905372105,
+        "ci95_half": 0.8739319287857487,
+        "minimum": 160.26049058916024,
+        "maximum": 173.58090688904528
+      },
+      "interarrival_cv": {
+        "mean": 1.1137080159391244,
+        "sd": 0.018356165822873916,
+        "ci95_half": 0.005216764605818953,
+        "minimum": 1.0723439088163897,
+        "maximum": 1.1559797350906063
+      },
+      "burst_task_fraction_pct": {
+        "mean": 33.15973743050178,
+        "sd": 0.913240352700767,
+        "ci95_half": 0.25954003654936925,
+        "minimum": 31.470264317180618,
+        "maximum": 35.48022598870057
+      },
+      "mean_declared_tokens_per_capsule": {
+        "mean": 512.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "nominal_message_release_rate_s": {
+        "mean": 33.441833333333335,
+        "sd": 0.6867376003584136,
+        "ci95_half": 0.19516866657254434,
+        "minimum": 32.19166666666667,
+        "maximum": 35.38
+      },
+      "nominal_declared_token_rate_s": {
+        "mean": 17122.218666666668,
+        "sd": 351.60965138350775,
+        "ci95_half": 99.9263572851427,
+        "minimum": 16482.133333333335,
+        "maximum": 18114.56
+      },
+      "unique_agents_used": {
+        "mean": 600.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 600.0,
+        "maximum": 600.0
+      },
+      "unique_directed_A2A_edges": {
+        "mean": 12396.66,
+        "sd": 181.93816060880215,
+        "ci95_half": 51.70625313969864,
+        "minimum": 12047.0,
+        "maximum": 12836.0
+      },
+      "same_semantic_community_exchange_pct": {
+        "mean": 72.79206303321865,
+        "sd": 0.5609154806860456,
+        "ci95_half": 0.15941041580984994,
+        "minimum": 71.56927117531188,
+        "maximum": 74.42494546896688
+      },
+      "service_malicious_source_messages": {
+        "mean": 5041.28,
+        "sd": 247.55259511251094,
+        "ci95_half": 70.3536691007832,
+        "minimum": 4390.0,
+        "maximum": 5664.0
+      },
+      "service_attack_attempts": {
+        "mean": 1010.98,
+        "sd": 60.36909940743945,
+        "ci95_half": 17.15670822070342,
+        "minimum": 831.0,
+        "maximum": 1155.0
+      },
+      "service_applicable_attacks": {
+        "mean": 917.68,
+        "sd": 59.5453660014354,
+        "ci95_half": 16.92260577695028,
+        "minimum": 758.0,
+        "maximum": 1050.0
+      },
+      "service_skipped_attacks": {
+        "mean": 93.3,
+        "sd": 15.403749874757173,
+        "ci95_half": 4.377697277248731,
+        "minimum": 56.0,
+        "maximum": 122.0
+      },
+      "service_attack_attempt_fraction_pct": {
+        "mean": 20.050751734095385,
+        "sd": 0.5794285839312945,
+        "ci95_half": 0.16467178153761747,
+        "minimum": 18.929384965831435,
+        "maximum": 20.931496919173615
+      },
+      "validator_opportunities": {
+        "mean": 72000.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 72000.0,
+        "maximum": 72000.0
+      },
+      "malicious_validator_opportunities": {
+        "mean": 7200.0,
+        "sd": 0.0,
+        "ci95_half": 0.0,
+        "minimum": 7200.0,
+        "maximum": 7200.0
+      },
+      "validator_attack_attempts": {
+        "mean": 1433.52,
+        "sd": 31.33377912550151,
+        "ci95_half": 8.90496149826527,
+        "minimum": 1371.0,
+        "maximum": 1516.0
+      },
+      "validator_attack_fraction_pct": {
+        "mean": 19.91,
+        "sd": 0.4351913767430765,
+        "ci95_half": 0.12368002080923984,
+        "minimum": 19.041666666666668,
+        "maximum": 21.055555555555557
+      },
+      "max_initial_shard_bad_validators": {
+        "mean": 4.0,
+        "sd": 0.8571428571428572,
+        "ci95_half": 0.24359730471062563,
+        "minimum": 3.0,
+        "maximum": 6.0
+      },
+      "measurement_messages_nominally_after_660": {
+        "mean": 8.66,
+        "sd": 5.794473087981938,
+        "ci95_half": 1.6467710308590984,
+        "minimum": 0.0,
+        "maximum": 26.0
+      },
+      "tasks_chain": {
+        "mean": 1443.58,
+        "sd": 41.833045233037815,
+        "ci95_half": 11.88881991103998,
+        "minimum": 1341.0,
+        "maximum": 1531.0
+      },
+      "task_fraction_chain_pct": {
+        "mean": 40.21911858832822,
+        "sd": 0.8788133062490069,
+        "ci95_half": 0.24975597820377357,
+        "minimum": 38.3610127960795,
+        "maximum": 42.61063178402449
+      },
+      "tasks_fork_join": {
+        "mean": 1430.56,
+        "sd": 39.22835292832708,
+        "ci95_half": 11.148574548507261,
+        "minimum": 1332.0,
+        "maximum": 1523.0
+      },
+      "task_fraction_fork_join_pct": {
+        "mean": 39.859256298286155,
+        "sd": 0.9189260826155775,
+        "ci95_half": 0.2611559031123564,
+        "minimum": 37.48293748293748,
+        "maximum": 42.02082746974388
+      },
+      "tasks_multi_stage": {
+        "mean": 715.1,
+        "sd": 28.972365439909694,
+        "ci95_half": 8.233855154295494,
+        "minimum": 646.0,
+        "maximum": 786.0
+      },
+      "task_fraction_multi_stage_pct": {
+        "mean": 19.92162511338562,
+        "sd": 0.6630025660353908,
+        "ci95_half": 0.18842324445285805,
+        "minimum": 18.181818181818183,
+        "maximum": 21.266721266721266
+      },
+      "task_content_text": {
+        "mean": 2150.96,
+        "sd": 50.59118258256117,
+        "ci95_half": 14.37785500577422,
+        "minimum": 2052.0,
+        "maximum": 2244.0
+      },
+      "task_content_text_pct": {
+        "mean": 59.92811138088672,
+        "sd": 0.8848284515707636,
+        "ci95_half": 0.2514654635895667,
+        "minimum": 58.160983789826716,
+        "maximum": 61.58068057080132
+      },
+      "message_content_text_pct": {
+        "mean": 59.944537828101744,
+        "sd": 1.0131515865182088,
+        "ci95_half": 0.2879344950289848,
+        "minimum": 57.65091478328931,
+        "maximum": 61.85415717828045
+      },
+      "task_content_code": {
+        "mean": 1079.98,
+        "sd": 32.69243811960315,
+        "ci95_half": 9.291088112079947,
+        "minimum": 1016.0,
+        "maximum": 1136.0
+      },
+      "task_content_code_pct": {
+        "mean": 30.09042360214803,
+        "sd": 0.7678733681880908,
+        "ci95_half": 0.21822719665797022,
+        "minimum": 28.3328694684108,
+        "maximum": 31.89098061253161
+      },
+      "message_content_code_pct": {
+        "mean": 30.084813452752623,
+        "sd": 0.8408394190643379,
+        "ci95_half": 0.2389639188749411,
+        "minimum": 27.7263296391883,
+        "maximum": 31.91831807665225
+      },
+      "task_content_embedding": {
+        "mean": 358.3,
+        "sd": 21.382092450249587,
+        "ci95_half": 6.0767234382799185,
+        "minimum": 299.0,
+        "maximum": 409.0
+      },
+      "task_content_embedding_pct": {
+        "mean": 9.981465016965247,
+        "sd": 0.5457892852038734,
+        "ci95_half": 0.15511159861820287,
+        "minimum": 8.594423684966944,
+        "maximum": 11.074380165289256
+      },
+      "message_content_embedding_pct": {
+        "mean": 9.97064871914562,
+        "sd": 0.613368708990233,
+        "ci95_half": 0.17431745835449963,
+        "minimum": 8.469272596696419,
+        "maximum": 11.09480481361902
+      },
+      "service_attempts_replay": {
+        "mean": 338.2,
+        "sd": 25.500700270496775,
+        "ci95_half": 7.247218829814291,
+        "minimum": 278.0,
+        "maximum": 391.0
+      },
+      "service_applicable_replay": {
+        "mean": 337.98,
+        "sd": 25.655082640796977,
+        "ci95_half": 7.291093813997586,
+        "minimum": 276.0,
+        "maximum": 391.0
+      },
+      "service_attempts_payload_modification": {
+        "mean": 336.3,
+        "sd": 24.068143056830987,
+        "ci95_half": 6.84009057437275,
+        "minimum": 291.0,
+        "maximum": 388.0
+      },
+      "service_applicable_payload_modification": {
+        "mean": 336.3,
+        "sd": 24.068143056830987,
+        "ci95_half": 6.84009057437275,
+        "minimum": 291.0,
+        "maximum": 388.0
+      },
+      "service_attempts_parent_manipulation": {
+        "mean": 336.48,
+        "sd": 24.41581956228296,
+        "ci95_half": 6.938899143951945,
+        "minimum": 258.0,
+        "maximum": 416.0
+      },
+      "service_applicable_parent_manipulation": {
+        "mean": 243.4,
+        "sd": 25.511901984312008,
+        "ci95_half": 7.250402321656743,
+        "minimum": 187.0,
+        "maximum": 329.0
+      },
+      "validator_attempts_vote_omission": {
+        "mean": 480.46,
+        "sd": 17.791548096595456,
+        "ci95_half": 5.056302023453466,
+        "minimum": 443.0,
+        "maximum": 516.0
+      },
+      "validator_attempts_equivocation": {
+        "mean": 480.24,
+        "sd": 20.114529219305275,
+        "ci95_half": 5.716485953903537,
+        "minimum": 422.0,
+        "maximum": 533.0
+      },
+      "validator_attempts_delayed_vote": {
+        "mean": 472.82,
+        "sd": 18.014382009485463,
+        "ci95_half": 5.119630720794616,
+        "minimum": 432.0,
+        "maximum": 511.0
+      }
+    }
+  }
+}

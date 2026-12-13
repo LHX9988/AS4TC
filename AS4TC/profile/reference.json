@@ -1,0 +1,224 @@
+{
+  "scope": "Reference settings transcribed from the manuscript. Experiment-specific values override these settings. This file is not an original run manifest.",
+  "seeds": {
+    "construction_inclusive": [
+      0,
+      29
+    ],
+    "validation_inclusive": [
+      30,
+      39
+    ],
+    "evaluation_inclusive": [
+      1000,
+      1049
+    ],
+    "evaluation_runs_per_setting": 50,
+    "streams": [
+      "workload",
+      "network",
+      "validator faults",
+      "service-agent faults",
+      "committee sampling",
+      "model decoding"
+    ]
+  },
+  "hardware": {
+    "hosts": 3,
+    "cpu_per_host": "Intel Xeon Gold 5220R, 24 cores",
+    "aggregate_memory_TB": 1,
+    "aggregate_gpu": "8 x NVIDIA RTX 3090",
+    "orchestration_gpus": 1
+  },
+  "hil_rerun": {
+    "warmup_s": 60,
+    "measurement_s": 600,
+    "monitoring_s": 1,
+    "eligibility_check_s": 60,
+    "request_timeout_s": 120,
+    "concurrent_requests": 1,
+    "accepted_configuration_cooldown_s": 120,
+    "core_Gbps": 10,
+    "access_Mbps": 100,
+    "access_sweep_Mbps": [
+      10,
+      100
+    ],
+    "one_way_delay_uniform_ms": {
+      "core": [
+        0.1,
+        0.5
+      ],
+      "access": [
+        1,
+        5
+      ]
+    },
+    "link_queue": "FIFO",
+    "nominal_packet_loss": 0,
+    "batch_first_limit": {
+      "records": 512,
+      "bytes": 1048576,
+      "oldest_wait_ms": 10
+    },
+    "initial_view_timeout_ms": 200,
+    "timeout_factor": 2,
+    "cross_shard_deadline_s": 2,
+    "retry_interval_ms": 100
+  },
+  "ablation_profile": {
+    "duration_s": 120,
+    "shards": 6,
+    "observation_interval_s": 10,
+    "source": "Component Ablation Results",
+    "scope": "Separate from both the 600-second HIL rerun profile and the supplementary workload suite."
+  },
+  "inference": {
+    "checkpoint": "Qwen2.5-7B-Instruct",
+    "precision": "FP16",
+    "batch_size": 1,
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_input_tokens": 16384,
+    "max_output_tokens": 4096,
+    "max_candidates": 4,
+    "max_agent_edits_per_candidate": 64,
+    "maximum_prompt_edges": 512,
+    "per_episode_token_cap": 512,
+    "generation_retries": 0
+  },
+  "retrieval": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "wordpieces": 256,
+    "semantic_dimensions": 384,
+    "features": "10 normalized in-degree bins, 10 normalized out-degree bins, 10 clipped utilization bins, mean released embedding, cross-shard fraction, K/N",
+    "descriptor_dimensions": 416,
+    "normalization_floor": 1e-12,
+    "corpus_capacity_per_profile": 2000,
+    "source_policy": "deterministic repair",
+    "order": [
+      "construction_seed",
+      "monitoring_epoch",
+      "digest"
+    ],
+    "eviction": "earliest inserted",
+    "frozen_for_validation_and_evaluation": true,
+    "ranking": "exact cosine descending, digest ascending",
+    "top_k": 4,
+    "empty_result": "no history",
+    "required_upstream_checks": [
+      "signature",
+      "ledger inclusion",
+      "completed outcome",
+      "encoder, privacy, resource and security compatibility"
+    ]
+  },
+  "placement": {
+    "priorities": [
+      "cross-shard",
+      "semantic",
+      "consensus",
+      "load",
+      "migration",
+      "risk"
+    ],
+    "normalized_priority_weights": [
+      "1/6",
+      "1/6",
+      "1/6",
+      "1/6",
+      "1/6",
+      "1/6"
+    ],
+    "scales": [
+      "1",
+      "K_max * ln(2)",
+      "N * (N-1)",
+      "1/4",
+      "B_mig",
+      "1"
+    ],
+    "validator_credibility_threshold": 0.75,
+    "migration_budget": 0.1,
+    "reference_bytes": 20971520,
+    "committee_requirement": "m >= 3f+1",
+    "certificate_threshold": "floor((m+f)/2)+1"
+  },
+  "limitations": [
+    "No original full-system configuration snapshots, checkpoint file hashes or backend revisions are inferred.",
+    "No baseline-specific training hyperparameters are guessed.",
+    "The synthetic suite has its own executable configuration and manifest."
+  ],
+  "reported_sweeps": {
+    "Total validator population N": [
+      60.0,
+      120.0,
+      180.0,
+      240.0,
+      300.0
+    ],
+    "Malicious-validator ratio (%)": [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0
+    ],
+    "Interaction rate (k token/s)": [
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "Number of MAS service agents n": [
+      200.0,
+      400.0,
+      600.0,
+      800.0,
+      1000.0
+    ],
+    "Token sequence length per capsule (tokens)": [
+      16.0,
+      128.0,
+      512.0,
+      2048.0,
+      4096.0
+    ],
+    "Malicious service-agent ratio (%)": [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0
+    ]
+  },
+  "analytical_sensitivity": {
+    "priority_change_one_at_a_time": [
+      -0.02,
+      0.02
+    ],
+    "other_weight_change": "-change/5",
+    "candidates": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "credibility": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "migration": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "cooldown_s": [
+      60,
+      120,
+      240
+    ]
+  }
+}
