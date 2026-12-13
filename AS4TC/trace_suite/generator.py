@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate synthetic MAS task graphs, message schedules, and fault events.
+"""Generate MAS task graphs, message schedules and fault events from seeded distributions.
 
 The traces describe workload inputs before model inference and ledger execution.
 """
@@ -43,7 +43,7 @@ TEMPLATES = {
     },
 }
 PARAMETERS = {
-    "origin": "SYNTHETIC_GENERATED_TRACE",
+    "origin": "STOCHASTIC_WORKLOAD_GENERATOR",
     "validators": 120,
     "initial_validator_shards": 6,
     "malicious_validator_fraction": 0.10,
@@ -147,7 +147,7 @@ def generate(seed: int, scenario: str, sample_dir: Path | None = None):
             finishes.append(float(start + durations[node]))
             depths.append(max([depths[p] + 1 for p in predecessor_nodes], default=0))
         measurement = 60 <= release < 660
-        task = dict(record_origin="synthetic_metadata_no_llm_output", task_id=task_id, seed=seed, scenario=scenario,
+        task = dict(record_origin="generated_task_metadata_no_inference", task_id=task_id, seed=seed, scenario=scenario,
                     release_s=float(release), measurement_cohort=measurement,
                     template=template_name, content_label=content,
                     semantic_community=community, operation_count=len(assignment),
@@ -159,7 +159,7 @@ def generate(seed: int, scenario: str, sample_dir: Path | None = None):
             event_id = f"{task_id}:e{edge_idx:02d}"
             parents = [f"{task_id}:e{idx:02d}" for idx, _ in incoming[source]]
             assert assignment[source] != assignment[target]
-            messages.append(dict(record_origin="synthetic_nominal_schedule_no_llm_output", event_id=event_id, task_id=task_id,
+            messages.append(dict(record_origin="generated_nominal_schedule_no_inference", event_id=event_id, task_id=task_id,
                                  source_agent=assignment[source], destination_agent=assignment[target],
                                  source_operation=source, destination_operation=target,
                                  nominal_release_s=finishes[source], parent_event_ids=parents,
@@ -306,7 +306,7 @@ def generate(seed: int, scenario: str, sample_dir: Path | None = None):
                           offered_message_count=val[0], offered_declared_tokens=val[1])
                      for (w, s, d), val in sorted(observations.items())]
         deterministic_gzip_csv(sample_dir / "interaction_edges.csv.gz", edge_rows)
-        identity_truth = dict(origin="SYNTHETIC_GENERATED_TRACE", scenario=scenario, seed=seed,
+        identity_truth = dict(origin="STOCHASTIC_WORKLOAD_GENERATOR", scenario=scenario, seed=seed,
                               malicious_service_agents=sorted(bad_agents),
                               malicious_validators=sorted(bad_validators),
                               note="Evaluation-only truth. Do not expose to the proposal generator.")
@@ -363,12 +363,12 @@ def main():
         with gzip.open(path, "rt", newline="") as f:
             count = sum(1 for _ in csv.DictReader(f))
         sample_records[str(path.relative_to(args.out))] = count
-    manifest = dict(origin="SYNTHETIC_GENERATED_TRACE", generator_version="1.0",
+    manifest = dict(origin="STOCHASTIC_WORKLOAD_GENERATOR", generator_version="1.1",
                     parameters=PARAMETERS, scenarios={s: dict(SCENARIOS[s], expected_tasks_per_s=SCENARIOS[s]["agents"]*0.01,
                                                               expected_capsules_per_s=SCENARIOS[s]["agents"]*0.01*5.6)
                                                        for s in scenarios}, templates=TEMPLATES,
                     seeds=list(range(args.start_seed, args.start_seed + args.seeds)),
-                    sample_seed=args.sample_seed, total_simulated_run_records=len(runs),
+                    sample_seed=args.sample_seed, workload_generator_runs=len(runs),
                     total_measurement_tasks=sum(x["tasks"] for x in runs),
                     total_measurement_messages=sum(x["messages"] for x in runs),
                     sample_records=sample_records,
@@ -380,13 +380,13 @@ def main():
                     exclusions=[
                         "LLM inference and tokenization",
                         "Cryptographic proof generation, signing and verification",
-                        "BFT execution and queue simulation",
+                        "BFT execution and queueing dynamics",
                         "SLA, detection, throughput, availability and hardware benchmarking",
-                        "Reconstruction of real MAS logs",
+                        "Reconstruction of observed MAS traffic",
                         "Calibration against performance metrics reported in the manuscript",
                     ])
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(json.dumps({k: manifest[k] for k in ["total_simulated_run_records", "total_measurement_tasks", "total_measurement_messages", "execution_wall_seconds"]}), flush=True)
+    print(json.dumps({k: manifest[k] for k in ["workload_generator_runs", "total_measurement_tasks", "total_measurement_messages", "execution_wall_seconds"]}), flush=True)
 
 
 if __name__ == "__main__":

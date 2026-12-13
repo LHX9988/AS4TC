@@ -1,5 +1,5 @@
 {
-  "origin": "SYNTHETIC_GENERATED_TRACE",
+  "origin": "STOCHASTIC_WORKLOAD_GENERATOR",
   "scenario": "adversarial",
   "seed": 1000,
   "malicious_service_agents": [

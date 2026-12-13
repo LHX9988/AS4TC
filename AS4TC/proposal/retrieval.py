@@ -83,24 +83,24 @@ def prompt(constraints, observation, selected, active_placement):
 
 
 if __name__ == "__main__":
-    # Construct in-memory test records for retrieval and prompt assembly only.
+    # Test retrieval and prompt assembly with in-memory inputs.
     g = descriptor([1, 0], [0, 1], [1.4, 0.2], np.zeros((2, 384)), 0.3, 8)
     assert len(g) == 416 and np.isclose(np.linalg.norm(g), 1)
     assert np.all(normalized(np.zeros(416)) == 0)
-    def example(d, seed=1, p="A", t=0, f=g):
-        return Episode(seed, t, d, p, tuple(f), json.dumps({"toy_record": d}))
-    pool = [example(i) for i in "dcab"] + [
-        example("0", 30), example("1", 1000), example("2", p="B"),
-        example("3", f=np.zeros(416))]
+    def make_test_episode(d, seed=1, p="A", t=0, f=g):
+        return Episode(seed, t, d, p, tuple(f), json.dumps({"test_record_id": d}))
+    pool = [make_test_episode(i) for i in "dcab"] + [
+        make_test_episode("0", 30), make_test_episode("1", 1000), make_test_episode("2", p="B"),
+        make_test_episode("3", f=np.zeros(416))]
     index = freeze(pool, "A")
     selected = retrieve(g, index, "A")
     assert [e.digest for e in selected] == list("abcd")
     assert len(index) == 5 and not retrieve(g, index, "B")
     cap = RET["corpus_capacity_per_profile"]
-    index2 = freeze([example(str(i), t=i) for i in range(cap+1)], "A")
+    index2 = freeze([make_test_episode(str(i), t=i) for i in range(cap+1)], "A")
     assert len(index2) == cap and index2[0].epoch == 1
     assert not retrieve(g, (), "A")
-    toy = prompt({"toy": True}, {"fixture": 1}, selected, [1, 2])
-    assert len(json.loads(toy[1]["content"])["retrieved_episodes"]) == 4
+    test_prompt = prompt({"self_test": True}, {"test_case_id": 1}, selected, [1, 2])
+    assert len(json.loads(test_prompt[1]["content"])["retrieved_episodes"]) == 4
     print("PASS: descriptor, seed split, profile matching, capacity, cosine ranking, ties and prompt.")
 

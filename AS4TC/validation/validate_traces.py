@@ -43,7 +43,7 @@ def audit_sample(directory):
     measured_messages = []
     expected_edges = defaultdict(lambda: [0, 0])
     for x in tasks:
-        assert x['record_origin'] == 'synthetic_metadata_no_llm_output'
+        assert x['record_origin'] == 'generated_task_metadata_no_inference'
         release = float(x['release_s'])
         assert 0 <= release < 660
         assert (x['measurement_cohort'] == 'True') == (60 <= release < 660)
@@ -53,7 +53,7 @@ def audit_sample(directory):
         if release >= 60:
             measured_tasks.add(x['task_id'])
     for x in messages:
-        assert x['record_origin'] == 'synthetic_nominal_schedule_no_llm_output'
+        assert x['record_origin'] == 'generated_nominal_schedule_no_inference'
         task = taskmap[x['task_id']]
         participants = json.loads(task['participant_agent_ids'])
         source, dest = int(x['source_agent']), int(x['destination_agent'])

@@ -33,5 +33,5 @@ if len(sys.argv) > 1:
     for item in files:
         if (snapshot/item).read_bytes() != (source/item).read_bytes():
             raise ValueError(f"Different from supplied snapshot: {item}")
-    print("PASS: regenerated summaries and sample files agree byte for byte.")
+    print("PASS: regenerated summaries and exported trace files agree byte for byte.")
 

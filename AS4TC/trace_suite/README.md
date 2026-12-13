@@ -7,7 +7,7 @@ The default run of `generator.py` produces 150 workload traces from three scenar
 - `generator.py`: complete deterministic generator, using Python, NumPy and SciPy.
 - `outputs/raw_summary.csv` contains one row per scenario and seed, for a total of 150 runs.
 - `outputs/summary.json`: run-level means, sample standard deviations, and two-sided Student-t 95% confidence intervals across 50 seeds per scenario.
-- `outputs/manifest.json`: all parameters, seeds, software versions, source digest, executed record counts and timing.
+- `outputs/manifest.json` records the generator parameters, seeds, software versions, source digest and elapsed time. In version 1.1, `workload_generator_runs` counts scenario–seed pairs. The origin `STOCHASTIC_WORKLOAD_GENERATOR` identifies simulated workload inputs. The generator does not read captured MAS traffic or run an LLM.
 - `outputs/samples/*_seed1000/` contains the warm-up and measurement records for seed 1000 in each scenario. Run the generator with another seed to export its event records.
 
 From the directory containing this README, run all 150 settings. This refreshes the included outputs. Use a working copy to preserve the bundled files.

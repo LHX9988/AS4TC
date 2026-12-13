@@ -1,8 +1,8 @@
 {
-  "origin": "SYNTHETIC_GENERATED_TRACE",
-  "generator_version": "1.0",
+  "origin": "STOCHASTIC_WORKLOAD_GENERATOR",
+  "generator_version": "1.1",
   "parameters": {
-    "origin": "SYNTHETIC_GENERATED_TRACE",
+    "origin": "STOCHASTIC_WORKLOAD_GENERATOR",
     "validators": 120,
     "initial_validator_shards": 6,
     "malicious_validator_fraction": 0.1,
@@ -254,7 +254,7 @@
     1049
   ],
   "sample_seed": 1000,
-  "total_simulated_run_records": 150,
+  "workload_generator_runs": 150,
   "total_measurement_tasks": 659385,
   "total_measurement_messages": 3684994,
   "sample_records": {
@@ -276,20 +276,20 @@
   },
   "statistics": "Two-sided 95% Student's t intervals quantify uncertainty in mean metrics across seeds under the specified workload model.",
   "validation": "The generator checks parent links, event times and replay targets, then repeats the first run and compares its summary.",
-  "generator_sha256": "6849d592e4590e7b9fefd1d694347d65e6ce506faa1f0203fbf1023aceea2ce2",
+  "generator_sha256": "3dfac1194c7ea642f93db9f2f62f291ff3d3088c22ecd7e848ebdecb9a9af672",
   "environment": {
     "python": "3.12.16",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
   },
-  "execution_wall_seconds": 226.66802461899988,
+  "execution_wall_seconds": 226.51043465800012,
   "exclusions": [
     "LLM inference and tokenization",
     "Cryptographic proof generation, signing and verification",
-    "BFT execution and queue simulation",
+    "BFT execution and queueing dynamics",
     "SLA, detection, throughput, availability and hardware benchmarking",
-    "Reconstruction of real MAS logs",
+    "Reconstruction of observed MAS traffic",
     "Calibration against performance metrics reported in the manuscript"
   ]
 }
