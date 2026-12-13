@@ -1,6 +1,6 @@
-# AS4TC | Anonymous review supplement
+# AS4TC | Review supplement
 
-The package supports three checks. Regenerate the synthetic MAS workload table, inspect a reference implementation of retrieval and prompt assembly, and inspect the reported performance data.
+The package supports three checks. Regenerate the synthetic MAS workload table, inspect a reference implementation of retrieval and prompt assembly.
 
 ## 1. Check the trace statistics
 
@@ -38,10 +38,6 @@ To construct a corpus for a compatible profile, run the deterministic repair con
 
 The reference descriptor consumes graph degrees, shard utilization, released 384-dimensional vectors, the cross-shard fraction and the validator count. The reference prompt accepts a token-budgeted observation and at most four sanitized records. Tokenization, privacy processing, model inference, cryptographic checks, feasibility enforcement, validator sampling and deterministic repair remain external. The schema constrains syntax. The guard must still check unique agent identifiers, the number of committee sizes, assignment ranges and all placement constraints. The toy self-test uses synthetic vectors only.
 
-## 3. Inspect the reported data
-
-The file figures/plotted_points.csv contains the means and 95% confidence interval half-widths for all 480 data points in Figures 3 and 4. The underlying individual HIL observations are unavailable here.
-
 ## Scope
 
-The synthetic trace suite is a supplementary workload specification. The reference prompt, code and configuration files describe the published design and are separate from original run-time snapshots. The package omits the full HIL controller, executable baseline implementations and training configurations, proof backend, original prompt and frozen index, model weights, and raw performance logs. Reproducing the full experiments requires those additional artifacts. SHA256SUMS lists checksums of the distributed files.
+The trace suite is a supplementary workload specification. The reference prompt, code and configuration files describe the published design and are separate from original run-time snapshots. The package omits the full HIL controller, executable baseline implementations and training configurations, proof backend, original prompt and frozen index, model weights, and raw performance logs. Reproducing the full experiments requires those additional artifacts. SHA256SUMS lists checksums of the distributed files.
